@@ -2,16 +2,14 @@
 def palindrome(word: str) -> bool:
     left = ""
     right = ""
-    assertion = False
+    assertion = True  # Assume palindrome unless a mismatch is found
 
     for i in range(len(word)):
         left = word[i]
         rightPointer = len(word) - 1 - i
         rightChar = word[rightPointer]
         print(f'Comparing left character: {left}, to right character: {rightChar}')
-        if left.lower() == rightChar.lower():
-            assertion = True
-        else:
+        if left.lower() != rightChar.lower():
             assertion = False
             break
 
